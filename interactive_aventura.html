@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura del Riesgo – Plataforma Interactiva</title>
+  <style>
+    /* Estilos generales */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f6f1e4;
+      color: #3d2b1f;
+    }
+    header {
+      background: linear-gradient(#d7b387, #b48a54);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-style: italic;
+    }
+    /* Sección del mentor */
+    #mentor {
+      display: flex;
+      align-items: center;
+      background-color: #f9e8c7;
+      border-bottom: 2px solid #e0c59a;
+      padding: 15px;
+    }
+    #mentor img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-right: 20px;
+      object-fit: cover;
+    }
+    #mentor .speech {
+      font-style: italic;
+      max-width: 70%;
+    }
+    /* Barra de insignias */
+    #badges {
+      background-color: #e6cba6;
+      border-bottom: 2px solid #cfa87c;
+      padding: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+    #badgeList span {
+      display: inline-block;
+      margin: 0 5px;
+      padding: 5px 8px;
+      background-color: #d9b786;
+      border-radius: 4px;
+      color: #4a351f;
+      font-size: 0.9em;
+    }
+    /* Navegación de módulos */
+    #navigation {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background-color: #edd5b1;
+      border-bottom: 2px solid #d6b589;
+      padding: 10px;
+    }
+    #navigation button {
+      margin: 5px;
+      padding: 8px 14px;
+      background-color: #ceb082;
+      color: #4b2f13;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    #navigation button:hover {
+      background-color: #b6986b;
+    }
+    #navigation button.active {
+      background-color: #a88253;
+      color: #fff;
+    }
+    /* Contenedor de módulos */
+    .module {
+      display: none;
+      padding: 20px;
+      animation: fadeIn 0.5s ease-in-out;
+      background-color: #fdf8ec;
+    }
+    .module h2 {
+      margin-top: 0;
+      font-size: 1.6em;
+      color: #4a351f;
+    }
+    .mission {
+      background-color: #f1ddba;
+      border-left: 4px solid #c49b6a;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+    .content p {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .quiz {
+      margin-top: 15px;
+      padding: 10px;
+      border-top: 2px dotted #d6b589;
+    }
+    .quiz p {
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .quiz label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    .quiz button {
+      margin-top: 8px;
+      padding: 6px 12px;
+      background-color: #8f6238;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .quiz button:hover {
+      background-color: #7b5331;
+    }
+    .quiz div {
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    /* Animación */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* Adaptabilidad */
+    @media (max-width: 600px) {
+      #mentor img {
+        width: 70px;
+        height: 70px;
+      }
+      #navigation button {
+        padding: 6px 10px;
+        font-size: 0.85em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aventura del Riesgo</h1>
+    <p>Gestionar el riesgo de inundaciones en Chetumal</p>
+  </header>
+  <div id="mentor">
+    <!-- Imagen del sabio alquimista -->
+    <img src="mentor_small.png" alt="Sabio alquimista">
+    <div class="speech" id="mentorSpeech">
+      ¡Bienvenido, viajero! Soy tu mentor, el sabio alquimista, y te acompañaré en cada misión de esta travesía.
+    </div>
+  </div>
+  <div id="badges">
+    Insignias obtenidas: <span id="badgeList">Ninguna</span>
+  </div>
+  <div id="navigation"></div>
+  <div id="modulesContainer"></div>
+
+  <script>
+    // Definición de módulos de aprendizaje con misión, contenido, reto y recompensa
+    const modules = [
+      {
+        title: "Módulo 1: Introducción al riesgo de inundaciones",
+        mission: "Comprender el objetivo del estudio y la colaboración entre la Universidad Autónoma del Estado de Quintana Roo y Protección Civil Municipal (PCM).",
+        content: `<p>Este trabajo es fruto de la colaboración entre la Universidad Autónoma del estado de Quintana Roo y Protección Civil Municipal (PCM) de Othón P. Blanco entre 2021 y 2024. Su objetivo es contribuir a la gestión del riesgo de desastre por inundaciones en Chetumal【544955717903617†L54-L63】. El marco teórico describe las inundaciones, sus impactos humanos y materiales, y los factores sociales como la vulnerabilidad y la pobreza【544955717903617†L64-L70】. También se describen las entrevistas a miembros de PCM para conocer acciones y limitaciones en la gestión del riesgo【544955717903617†L74-L77】.</p>`,
+        quiz: {
+          question: "¿Cuál es el objetivo principal del estudio?",
+          options: [
+            { text: "Analizar la gestión del riesgo ante inundaciones en Chetumal", correct: true },
+            { text: "Organizar un festival medieval", correct: false },
+            { text: "Diseñar un parque acuático", correct: false },
+            { text: "Realizar un estudio de suelos", correct: false }
+          ]
+        },
+        badge: "Explorador de la introducción"
+      },
+      {
+        title: "Módulo 2: Contexto global y políticas",
+        mission: "Identificar los acuerdos internacionales que buscan reducir los desastres y comprender la importancia del Marco de Sendai y las cifras mundiales de eventos naturales.",
+        content: `<p>Desde 1989 se adoptó el Decenio Internacional para la Reducción de los Desastres Naturales y más tarde el Marco de Sendai 2015‑2030【544955717903617†L88-L100】. Estos acuerdos buscan reducir las pérdidas humanas y materiales y promover la cultura de reducción del riesgo de desastres. Las estadísticas muestran que entre 2000 y 2010 ocurrieron 373 eventos naturales como terremotos, inundaciones y ciclones que afectaron a 208 millones de personas y causaron pérdidas por 52 mil millones de dólares【544955717903617†L109-L120】. El estudio destaca que el riesgo de inundaciones ha aumentado y que la reducción del riesgo debe integrarse en las políticas nacionales y locales【544955717903617†L96-L137】.</p>`,
+        quiz: {
+          question: "¿Qué es el Marco de Sendai?",
+          options: [
+            { text: "Un plan económico para el turismo", correct: false },
+            { text: "Un acuerdo internacional para reducir el riesgo de desastres", correct: true },
+            { text: "Un programa de reforestación", correct: false },
+            { text: "Una ley agrícola mexicana", correct: false }
+          ]
+        },
+        badge: "Guardián de los acuerdos"
+      },
+      {
+        title: "Módulo 3: El área de estudio – Chetumal",
+        mission: "Explorar la ubicación geográfica de Chetumal, sus características urbanas y los riesgos a los que se enfrenta.",
+        content: `<p>Chetumal se localiza en el Caribe mexicano en el municipio de Othón P. Blanco. Su ubicación la expone a riesgos geológicos, hidrometeorológicos, químico‑tecnológicos, sanitario‑ecológicos y socio‑organizativos【544955717903617†L504-L512】. La ciudad es considerada mediana y tiene 233 648 habitantes【544955717903617†L516-L518】. Cuenta con un sistema de drenaje incompleto y su expansión urbana se decide desde las élites políticas, lo que deja barrios planificados y otros informales【544955717903617†L518-L522】.</p>`,
+        quiz: {
+          question: "¿Cuál es uno de los riesgos que afectan a Chetumal?",
+          options: [
+            { text: "Riesgos socio‑organizativos", correct: true },
+            { text: "Falta de nieve", correct: false },
+            { text: "Erupciones volcánicas en la ciudad", correct: false },
+            { text: "Temperaturas bajo cero", correct: false }
+          ]
+        },
+        badge: "Cartógrafo del territorio"
+      },
+      {
+        title: "Módulo 4: Metodología de investigación",
+        mission: "Reconocer las tres etapas metodológicas del estudio: revisión bibliográfica, entrevistas y encuestas comunitarias.",
+        content: `<p>La metodología del estudio tuvo tres etapas principales. Primero, se realizó una revisión bibliográfica para conocer el estado del arte sobre la gestión del riesgo de inundaciones【544955717903617†L556-L564】. En la segunda etapa se llevaron a cabo entrevistas semiestructuradas a seis funcionarios de Protección Civil Municipal en noviembre de 2023 para explorar sus acciones, recursos y percepciones sobre la gestión del riesgo【544955717903617†L565-L580】. La tercera etapa consistió en encuestar a más de 2 500 viviendas para validar las áreas de inundación registradas en las llamadas al 911 en agosto de 2022; se analizaron 490 respuestas para identificar los puntos críticos y la perspectiva de la población【544955717903617†L585-L593】.</p>`,
+        quiz: {
+          question: "¿Cuántas etapas metodológicas tuvo el estudio?",
+          options: [
+            { text: "Tres", correct: true },
+            { text: "Dos", correct: false },
+            { text: "Cuatro", correct: false },
+            { text: "Una", correct: false }
+          ]
+        },
+        badge: "Metodólogo del gremio"
+      },
+      {
+        title: "Módulo 5: Organización institucional y prevención",
+        mission: "Analizar la estructura de apoyo gubernamental y las acciones de prevención implementadas por el municipio.",
+        content: `<p>En caso de emergencia, las autoridades locales pueden solicitar apoyo del gobierno estatal o federal; sin embargo, existe poca coordinación vertical y horizontal, lo que limita los resultados【544955717903617†L617-L633】. El plan DN‑III permite que el Ejército, la Marina y la Guardia Nacional participen cuando se declaran emergencias【544955717903617†L617-L626】. Una de las principales acciones municipales de prevención es el <em>Operativo Tormenta</em>, que reúne a instancias municipales, estatales y federales para limpiar alcantarillas, podar árboles y revisar colectores antes de la temporada de lluvias【544955717903617†L651-L676】.</p>`,
+        quiz: {
+          question: "¿Cuál de las siguientes instituciones participa en el Operativo Tormenta?",
+          options: [
+            { text: "Protección Civil Municipal y otras instancias", correct: true },
+            { text: "Empresas privadas de turismo", correct: false },
+            { text: "Ninguna autoridad estatal", correct: false },
+            { text: "Solo la población local", correct: false }
+          ]
+        },
+        badge: "Estratega de la organización"
+      },
+      {
+        title: "Módulo 6: Etapas de la gestión del riesgo",
+        mission: "Aprender las etapas de la gestión del riesgo de desastres y las acciones correspondientes a cada una.",
+        content: `<p>La gestión del riesgo de desastres se organiza en varias etapas: <strong>identificación de riesgos</strong>, que implica analizar peligros y amenazas y elaborar un atlas de riesgo【544955717903617†L689-L706】; <strong>previsión</strong>, en la cual se invierte en recursos humanos y materiales para enfrentar los riesgos y se limpian alcantarillas y pozos【544955717903617†L719-L736】; <strong>prevención y preparación</strong>, que establece comités de huracanes y revisa refugios【544955717903617†L742-L771】; <strong>atención de la emergencia</strong>, que activa la respuesta para salvaguardar a la población y monitorear puntos críticos【544955717903617†L806-L834】; <strong>recuperación</strong>, que comprende limpiar calles y reactivar servicios básicos【544955717903617†L866-L880】; <strong>reconstrucción</strong>, que invierte en reconstruir daños y restablecer la vida cotidiana【544955717903617†L887-L899】; y <strong>mitigación</strong>, que recopila datos sobre infraestructura, cartografía puntos críticos y monitorea pozos para reducir futuros daños【544955717903617†L939-L970】.</p>`,
+        quiz: {
+          question: "¿Qué etapa se encarga de limpiar las calles y reactivar los servicios básicos tras una inundación?",
+          options: [
+            { text: "Recuperación", correct: true },
+            { text: "Identificación de riesgos", correct: false },
+            { text: "Prevención y preparación", correct: false },
+            { text: "Mitigación", correct: false }
+          ]
+        },
+        badge: "Maestro de la gestión"
+      },
+      {
+        title: "Módulo 7: Participación social y construcción del riesgo",
+        mission: "Reflexionar sobre las acciones de la comunidad que aumentan el riesgo y la importancia de la comunicación y la resiliencia.",
+        content: `<p>La participación social es clave para la prevención. Durante las entrevistas, la población mencionó que los seguros de vivienda por daños naturales son difíciles de cobrar, lo que genera desconfianza en las autoridades【544955717903617†L1142-L1163】. Algunas personas abren las coladeras del drenaje sanitario cuando ven subir el nivel del agua, lo que provoca que las aguas negras broten en otros barrios【544955717903617†L1184-L1210】. Otras acciones problemáticas incluyen depositar heces de mascotas en los pozos de absorción, lo que endurece los residuos y bloquea las rejillas【544955717903617†L1223-L1234】. También se observó que los vecinos construyen planchas de concreto alrededor de sus viviendas, reduciendo las áreas de absorción【544955717903617†L1236-L1250】. Para reducir el riesgo, es importante comunicar a la población qué hacer y qué no hacer durante la temporada de huracanes y fomentar una comunidad resiliente【544955717903617†L1262-L1273】.</p>`,
+        quiz: {
+          question: "¿Qué acción de la población aumenta el riesgo de inundaciones?",
+          options: [
+            { text: "Depositar heces de mascotas en los pozos de absorción", correct: true },
+            { text: "Mantener áreas verdes alrededor de la vivienda", correct: false },
+            { text: "Construir jardines de lluvia", correct: false },
+            { text: "Informarse sobre las rutas de evacuación", correct: false }
+          ]
+        },
+        badge: "Vigilante de la comunidad"
+      },
+      {
+        title: "Módulo 8: Conclusiones y propuestas para la resiliencia",
+        mission: "Identificar las propuestas para mejorar la gestión del riesgo y construir una comunidad resiliente.",
+        content: `<p>Los resultados evidencian la necesidad de actualizar documentos como el atlas de riesgo y las licencias de construcción【544955717903617†L1294-L1306】. Se propone aumentar el presupuesto local para contar con recursos humanos y materiales adecuados, y elegir líderes experimentados en Protección Civil【544955717903617†L1309-L1316】. La participación ciudadana debe fortalecerse mediante la difusión en redes sociales y campañas educativas【544955717903617†L1331-L1340】. También se recomienda instalar estaciones meteorológicas para emitir alertas tempranas y mejorar la infraestructura pluvial y sanitaria【544955717903617†L1342-L1359】. La ubicación y condiciones de los refugios deben revisarse con cartografías detalladas y garantizar accesibilidad para personas vulnerables【544955717903617†L1361-L1372】. Integrar a más instancias públicas y privadas permitirá combinar esfuerzos y reducir el riesgo de desastres【544955717903617†L1377-L1380】.</p>`,
+        quiz: {
+          question: "¿Cuál es una de las propuestas para mejorar la resiliencia?",
+          options: [
+            { text: "Instalar estaciones meteorológicas para alertas tempranas", correct: true },
+            { text: "Reducir el número de refugios", correct: false },
+            { text: "Evitar actualizar el atlas de riesgo", correct: false },
+            { text: "Disminuir la inversión en infraestructura pluvial", correct: false }
+          ]
+        },
+        badge: "Arquitecto de la resiliencia"
+      }
+    ];
+
+    let currentModule = null;
+    const badges = [];
+
+    // Inicializa la navegación y los módulos
+    function init() {
+      const nav = document.getElementById('navigation');
+      const container = document.getElementById('modulesContainer');
+      modules.forEach((module, index) => {
+        // Crear botones de navegación
+        const btn = document.createElement('button');
+        btn.textContent = module.title;
+        btn.addEventListener('click', () => showModule(index));
+        nav.appendChild(btn);
+        // Crear sección de módulo
+        const modDiv = document.createElement('div');
+        modDiv.className = 'module';
+        modDiv.id = 'module' + index;
+        // Contenido del módulo
+        modDiv.innerHTML = `
+          <h2>${module.title}</h2>
+          <div class="mission"><strong>Misión:</strong> ${module.mission}</div>
+          <div class="content">${module.content}</div>
+          ${createQuizHTML(module.quiz, index)}
+        `;
+        container.appendChild(modDiv);
+      });
+    }
+
+    // Genera el HTML del cuestionario
+    function createQuizHTML(quiz, idx) {
+      let html = '';
+      html += `<div class="quiz" id="quiz${idx}">`;
+      html += `<p>Reto del gremio: ${quiz.question}</p>`;
+      quiz.options.forEach((opt, i) => {
+        html += `<label><input type="radio" name="q${idx}" value="${i}"> ${opt.text}</label>`;
+      });
+      html += `<button type="button" onclick="checkAnswer(${idx})">Responder</button>`;
+      html += `<div id="feedback${idx}"></div>`;
+      html += `</div>`;
+      return html;
+    }
+
+    // Muestra el módulo seleccionado
+    function showModule(index) {
+      currentModule = index;
+      modules.forEach((_, i) => {
+        const mod = document.getElementById('module' + i);
+        const btn = document.getElementById('navigation').children[i];
+        if (i === index) {
+          mod.style.display = 'block';
+          btn.classList.add('active');
+          // Actualiza el mensaje del mentor
+          document.getElementById('mentorSpeech').textContent = `¡Valiente aventurero! Ahora emprendes la ${modules[i].title.toLowerCase()}.`;
+        } else {
+          mod.style.display = 'none';
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // Verifica la respuesta seleccionada y muestra retroalimentación
+    function checkAnswer(idx) {
+      const quiz = modules[idx].quiz;
+      const options = quiz.options;
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const feedback = document.getElementById('feedback' + idx);
+      if (!selected) {
+        feedback.textContent = 'Selecciona una respuesta.';
+        feedback.style.color = '#c0392b';
+        return;
+      }
+      const ansIndex = parseInt(selected.value);
+      if (options[ansIndex].correct) {
+        feedback.innerHTML = `<span style="color:green;">¡Correcto! Has ganado la insignia "${modules[idx].badge}".</span>`;
+        // Otorga insignia si aún no se tiene
+        if (!badges.includes(modules[idx].badge)) {
+          badges.push(modules[idx].badge);
+          updateBadges();
+        }
+        document.getElementById('mentorSpeech').textContent = 'Excelente, has superado el reto. Tu sabiduría crece.';
+      } else {
+        feedback.innerHTML = '<span style="color:red;">Respuesta incorrecta. Intenta nuevamente; estoy aquí para guiarte.</span>';
+        document.getElementById('mentorSpeech').textContent = 'No te desanimes, reflexiona y vuelve a intentarlo.';
+      }
+    }
+
+    // Actualiza la lista de insignias obtenidas
+    function updateBadges() {
+      const badgeList = document.getElementById('badgeList');
+      badgeList.innerHTML = '';
+      if (badges.length === 0) {
+        badgeList.textContent = 'Ninguna';
+      } else {
+        badges.forEach(b => {
+          const span = document.createElement('span');
+          span.textContent = b;
+          badgeList.appendChild(span);
+        });
+      }
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener('load', () => {
+      init();
+      showModule(0);
+    });
+  </script>
+</body>
+</html>
